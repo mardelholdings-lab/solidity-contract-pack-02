@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StakingVault — Demo Staking dApp</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#0b0e14; color:#e6e6e6; margin:0; padding:24px; }
+  .card { max-width:560px; margin:0 auto; background:#141926; border:1px solid #232a3d; border-radius:14px; padding:24px; }
+  h1 { font-size:20px; margin:0 0 4px; } p.sub { color:#9aa4b2; margin:0 0 18px; font-size:14px; }
+  label { display:block; font-size:13px; color:#9aa4b2; margin:14px 0 6px; }
+  input { width:100%; box-sizing:border-box; padding:10px; border-radius:8px; border:1px solid #2b3448; background:#0b0e14; color:#e6e6e6; }
+  button { margin-top:12px; width:100%; padding:11px; border:0; border-radius:8px; background:#f97316; color:#111; font-weight:700; cursor:pointer; }
+  button.secondary { background:#232a3d; color:#e6e6e6; }
+  .row { display:flex; gap:10px; } .row button { flex:1; }
+  .stat { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #1d2436; font-size:14px; }
+  #status { margin-top:14px; font-size:13px; color:#9aa4b2; white-space:pre-wrap; word-break:break-word; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>StakingVault — Demo Staking Platform</h1>
+  <p class="sub">Stake tokens, earn rewards over time, claim or exit anytime. Built on the StakingVault contract from Contract Pack 02 (Synthetix-style reward-per-token accounting).</p>
+
+  <button id="connect">Connect MetaMask</button>
+  <div id="account" style="font-size:13px;color:#9aa4b2;margin-top:8px;">Not connected</div>
+
+  <label>StakingVault contract address</label>
+  <input id="vaultAddr" placeholder="0x... (deploy StakingVault + a token first)">
+  <label>Staking token address</label>
+  <input id="tokenAddr" placeholder="0x...">
+
+  <div class="stat"><span>Your wallet balance</span><b id="walletBal">—</b></div>
+  <div class="stat"><span>Your staked balance</span><b id="stakedBal">—</b></div>
+  <div class="stat"><span>Rewards earned (unclaimed)</span><b id="earned">—</b></div>
+  <div class="stat"><span>Total staked in vault</span><b id="totalStaked">—</b></div>
+  <button class="secondary" id="refresh">Refresh balances</button>
+
+  <label>Amount</label>
+  <input id="amount" type="number" min="0" step="any" placeholder="e.g. 100">
+  <div class="row">
+    <button id="stake">Stake</button>
+    <button id="withdraw">Withdraw</button>
+  </div>
+  <div class="row">
+    <button class="secondary" id="claim">Claim rewards</button>
+    <button class="secondary" id="exit">Exit (withdraw + claim)</button>
+  </div>
+
+  <div id="status">Demo front-end for a testnet deployment. Deploy the contracts (Remix, Sepolia / BNB Testnet / Base Sepolia), paste the addresses, connect, and stake. No real funds — testnet only.</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.0/dist/ethers.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

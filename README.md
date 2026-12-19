@@ -29,6 +29,13 @@ Classic M-of-N multisig (tested 2-of-3).
 ### MockERC20.sol
 Mintable test token used by the test suite. Test-only, not for production.
 
+## Demo front-end (`frontend/`)
+A working staking dApp UI for StakingVault: MetaMask connect, live balances
+(wallet / staked / rewards earned / total staked), stake with automatic
+approve, withdraw, claim rewards, and full exit. Static HTML + ethers v6 —
+open `frontend/index.html`, deploy StakingVault + a token on a testnet
+(Sepolia / BNB Testnet / Base Sepolia), paste the addresses, and stake.
+
 ## Tests
 `npm install && npm test` — **23/23 checks pass** (solc 0.8.20, Ganache, ethers v6).
 See TEST-REPORT.md. Functional + access-control tests, not an audit.
@@ -42,4 +49,5 @@ scale: independent audit, multisig for owner keys, timelock on admin actions.
 - [x] Compile clean, solc 0.8.20
 - [x] Tested Dec 19, 2026 — 23/23 pass
 - [x] Published to GitHub Dec 19, 2026
+- [x] Demo staking front-end (MetaMask) added Dec 19, 2026
 - [ ] Testnet deployment — owner's wallet step
